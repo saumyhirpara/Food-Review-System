@@ -1,0 +1,75 @@
+/* blog.css */
+
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Navigation */
+.navbar {
+    margin-bottom: 20px;
+}
+
+/* Blog Add Section */
+.blog-add {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.hd {
+    font-size: 2rem;
+    color: #333;
+}
+
+.cn {
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+.sbmt {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+}
+
+/* Search Filter */
+.search-input-group {
+    position: relative;
+}
+
+.search-input-group input {
+    padding-right: 40px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+/* Blog Results */
+#blogResults {
+    margin-top: 20px;
+}
+
+.error {
+    font-size: 0.9rem;
+    margin-top: 5px;
+}

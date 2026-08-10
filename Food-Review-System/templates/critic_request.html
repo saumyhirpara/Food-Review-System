@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>critic request</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <style>
+            .search-box {
+                position: relative;
+            }
+            .search-box input {
+                padding-right: 2.5rem;
+            }
+            .search-box .search-icon {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 1.2rem;
+                color: #495057;
+            }
+        </style>
+</head>
+
+<body style="background-color: rgb(238, 248, 213);">
+    <!-- navigation -->
+    {% include 'navbar.html' %}
+
+    <!-- critic request list -->
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-12 text-center"><h2>Critic's Request</h2></div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-12 d-flex justify-content-end">
+                <div class="search-box">
+                    <input type="text" id="criticSearchBox" placeholder="Search..." class="form-control">
+                    <i class="bi bi-search search-icon"></i>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row mb-3" >
+            <div class="col-12 search-parent" >
+                <input type="text" id="criticSearchBox" placeholder="Search..." class="form-control" >
+            </div>
+        </div> -->
+        <table class="table table-hover " id="criticTableBody">
+            <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Username <br> Email</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Request Time</th>
+                  <th scope="col ">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if critics %}
+                    {% for critic in critics %}
+                    <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ critic.username }} <br> {{ critic.email }}</td>
+                    <td>{{ critic.area }} , {{ critic.city }} , {{ critic.state }}</td>
+                    <td>{{ critic.timestamp }}</td>
+                    <td>
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="u_id" value="{{ critic.u_id }}">
+                            <input type="hidden" name="email" value="{{ critic.email }}">
+                            <button type="submit" class="btn btn-primary">Activate</button>
+                        </form>
+                    </td>
+                    </tr>
+                    {% endfor %}
+                {% endif %}
+                <tr id="noResultsRow" style="display: none;">
+                    <td colspan="5" class="text-center">No results found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    
+</body>
+<script>
+    document.getElementById('criticSearchBox').addEventListener('keyup', function () {
+        var searchQuery = this.value.toLowerCase();
+        var rows = document.querySelectorAll('#criticTableBody tr:not(#noResultsRow)');
+        var noResultsRow = document.getElementById('noResultsRow');
+        var visibleRowCount = 0;
+
+        rows.forEach(function (row) {
+            var rowData = row.textContent.toLowerCase();
+            if (rowData.includes(searchQuery)) {
+                row.style.display = '';
+                visibleRowCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        if (visibleRowCount === 0) {
+            noResultsRow.style.display = '';
+        } else {
+            noResultsRow.style.display = 'none';
+        }
+    });
+</script>
+
+</html>

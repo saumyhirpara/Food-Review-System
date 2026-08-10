@@ -1,0 +1,38 @@
+<!-- templates/reviews_list.html -->
+{% if reviews %}
+    {% for review in reviews %}
+        {% if review.status == "1" %}
+            <div class="card text-center my-5"  >
+                <div class="card-header" style="font-weight: 600; font-size: large;text-align: left;">
+                    <div class="row">
+                        <div class="col"><h5 class="card-title" >{{ review.dishname|title  }}</h5></div>
+                        <div class="col" style="text-align: right;background-color:#fbfcf8;">
+                            {% if 'userlevel' in request.session and request.session.userlevel == "admin" %}
+                            <form action="{% url 'delete_review_by_admin' review.r_id %}" method="POST">
+                                {% csrf_token %}
+                                <input class="btn btn-danger" type="submit" value="Delete">
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="text-align: left;background-color:#faf9f6;">
+                    <div class="my-1">
+                    </div><div class="col-10"><pre style="white-space: pre-wrap; word-wrap: break-word;overflow: auto;max-width: 100%;">{{ review.description }}</pre></div>
+                    <strong>Location : </strong>{{ review.restaurantname|title   }} , {{ review.area|capfirst }} , {{ review.city|capfirst }}
+                </div>
+                <div class="card-footer text-muted" style="text-align: left;">  
+                    <div class="row">
+                        <div class="col">{{ review.timestamp }}</div>
+                        <div class="col" style="text-align: right;">by :<i> {{ review.username }}</i></div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+{% else %}
+    <p class="card mt-5 text-center text-bg" style=" background-color:rgba(255, 249, 243, 0.909);">No reviews found.</p>
+{% endif %}
+
+
+
